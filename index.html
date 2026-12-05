@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8452c">
+  <title>Bếp Nhà Mình – Đặt món online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <button class="brand" data-act="view" data-view="home" aria-label="Trang chủ">
+      <span class="logo">🍜</span>
+      <span><b>Bếp Nhà Mình</b><small>Ngon như nhà làm</small></span>
+    </button>
+    <nav class="dnav">
+      <button data-act="view" data-view="home">Trang chủ</button>
+      <button data-act="view" data-view="menu">Thực đơn</button>
+      <button data-act="view" data-view="fav">Yêu thích</button>
+      <button data-act="view" data-view="orders">Đơn hàng</button>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" data-act="theme" aria-label="Đổi giao diện sáng/tối" id="themeBtn">🌙</button>
+      <button class="icon-btn cart-btn" data-act="cart" aria-label="Giỏ hàng">🛒<span id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- TRANG CHỦ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-txt">
+        <span class="pill">🔥 Mở cửa mỗi ngày</span>
+        <h1>Đói chưa?<br>Đặt món là có ngay!</h1>
+        <p>Món Việt nấu mới mỗi ngày, giao nhanh trong 30 phút. Thanh toán tiền mặt hoặc quét QR chuyển khoản.</p>
+        <div class="hero-cta">
+          <button class="btn" data-act="view" data-view="menu">Đặt món ngay</button>
+          <a class="btn ghost" href="#info">Thông tin quán</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>🍜</span><span>🧋</span><span>🍚</span><span>🍮</span></div>
+    </div>
+
+    <h2 class="sec">Danh mục</h2>
+    <div class="cat-tiles" id="homeCats"></div>
+
+    <h2 class="sec">Ưu đãi hôm nay <small>Chạm để lưu mã</small></h2>
+    <div class="promos" id="homePromos"></div>
+
+    <h2 class="sec">Món bán chạy <button class="link" data-act="view" data-view="menu">Xem tất cả →</button></h2>
+    <div class="hscroll" id="homeBest"></div>
+
+    <h2 class="sec">Vì sao chọn chúng tôi</h2>
+    <div class="features">
+      <div><span>🥬</span><b>Nguyên liệu tươi</b><p>Nhập mới mỗi sáng, không dùng đồ tồn.</p></div>
+      <div><span>🛵</span><b>Giao nhanh</b><p>Trung bình 30 phút, miễn phí từ 150.000đ.</p></div>
+      <div><span>📲</span><b>Thanh toán tiện</b><p>Tiền mặt hoặc quét QR chuyển khoản.</p></div>
+    </div>
+
+    <h2 class="sec" id="info">Thông tin quán</h2>
+    <div class="info-card" id="infoCard"></div>
+  </section>
+
+  <!-- THỰC ĐƠN -->
+  <section class="view" id="view-menu">
+    <div class="toolbar">
+      <div class="search"><span>🔍</span><input id="menuSearch" type="search" placeholder="Tìm món: phở, trà đào, cơm..." autocomplete="off"></div>
+      <select id="menuSort" aria-label="Sắp xếp">
+        <option value="def">Mặc định</option>
+        <option value="hot">Bán chạy</option>
+        <option value="asc">Giá tăng dần</option>
+        <option value="desc">Giá giảm dần</option>
+      </select>
+    </div>
+    <div class="tabs" id="menuTabs"></div>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <!-- YÊU THÍCH -->
+  <section class="view" id="view-fav">
+    <h2 class="sec">Món yêu thích</h2>
+    <div class="grid" id="favGrid"></div>
+  </section>
+
+  <!-- ĐƠN HÀNG -->
+  <section class="view" id="view-orders">
+    <h2 class="sec">Đơn hàng của tôi</h2>
+    <div id="ordersList"></div>
+  </section>
+
+  <footer class="foot">© <span id="year"></span> Bếp Nhà Mình · Làm bằng HTML/CSS/JS</footer>
+</main>
+
+<!-- Thanh giỏ hàng nổi (mobile) -->
+<button class="cartbar" id="cartBar" data-act="cart" hidden></button>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bnav">
+  <button data-act="view" data-view="home"><span>🏠</span>Trang chủ</button>
+  <button data-act="view" data-view="menu"><span>📖</span>Thực đơn</button>
+  <button data-act="view" data-view="fav"><span>♥</span>Yêu thích</button>
+  <button data-act="view" data-view="orders"><span>🧾</span>Đơn hàng</button>
+</nav>
+
+<!-- Giỏ hàng -->
+<div class="overlay" id="overlay" data-act="closeCart"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Giỏ hàng">
+  <div class="d-head"><h2>Giỏ hàng</h2><button class="icon-btn" data-act="closeCart" aria-label="Đóng">✕</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot" id="cartFoot"></div>
+</aside>
+
+<!-- Modal -->
+<div class="modal" id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
